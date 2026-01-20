@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELE00189M - Sound Modelling Assignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            max-width: 900px;
+            margin: 50px auto;
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.8;
+            padding: 0 30px;
+            color: #333;
+            background: #fafafa;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+                /* 导航栏 */
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        nav ul li { display: inline; margin: 0 10px; }
+        nav a { text-decoration: none; color: #0056b3; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        
+    
+ 
+         h1 { 
+         	margin-bottom: 5px; 
+         	}
+        .subtitle { 
+        		color: #1a1a1a; font-style: italic; 
+        		}
+        
+        h2 {
+            color: #2c5aa0;
+            margin-top: 45px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            font-size: 1.6em;
+        }
+        
+        h3 {
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        h4 {
+            color: #666;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+/* Code block styling */
+.code-block {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: 4px solid #2c5aa0;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #333;
+}
+
+.code-block code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.code-comment {
+    color: #5a8a3a;
+    font-style: italic;
+}
+
+.code-keyword {
+    color: #0066cc;
+    font-weight: 600;
+}
+
+.code-string {
+    color: #c7254e;
+}
+/* ========================================== */
+/* Validation Audio Player Styles */
+/* ========================================== */
+
+.audio-showcase {
+    margin: 30px 0;
+    padding: 25px;
+    background: #fafafa;
+    border-radius: 8px;
+    border-left: 4px solid #2c5aa0;
+}
+
+/* Dry input - 单独一行居中 */
+.audio-dry-section {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.audio-dry-section h4 {
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.audio-dry-section audio {
+    width: 400px;
+    max-width: 80%;
+}
+
+/* Stages grid - 2x2布局 */
+.audio-stages-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.audio-stage-item {
+    background: white;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.audio-stage-item h4 {
+    color: #2c5aa0;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.audio-stage-item audio {
+    width: 100%;
+}
+
+/* Responsive - 手机上变成单列 */
+@media (max-width: 768px) {
+    .audio-stages-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .audio-dry-section audio {
+        width: 100%;
+    }
+}
+        
+        figure {
+            margin: 35px 0;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: block;
+        }
+        
+        figcaption {
+            font-style: italic;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+        
+.references {
+    list-style-position: outside;
+    padding-left: 2em;
+    line-height: 1.8;
+    font-size: 0.95em;
+}
+
+.references li {
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.references i {
+    font-style: italic;
+}
+
+.references a {
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.references a:hover {
+    text-decoration: underline;
+}
+        
+        .word-count {
+            text-align: right;
+            font-style: italic;
+            color: #888;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid #ddd;
+            font-size: 0.95em;
+        }
+        
+        iframe {
+            width: 100%;
+            max-width: 700px;
+            height: 400px;
+            margin: 25px auto;
+            display: block;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        table th {
+            background: #2c5aa0;
+            color: white;
+            font-weight: 600;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .equation {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #2c5aa0;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+        
+        .note {
+            background: #fffbea;
+            border-left: 4px solid #ffa500;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .note strong {
+            color: #cc8800;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .audio-section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Virtual Analogue Modeling of Audio Degradation: A Modular Lo-Fi Processing Chain</h1>
+    <div class="subtitle">Modelling and Analysing Sound & Music Systems (ELE00189M)</div>
+   <br> 
+    <nav>
+        <ul>
+            <li><a href="#intro">1. Introduction</a></li>
+            <li><a href="#background">2. Background and Theoretical Foundation</a></li>
+            <br><li><a href="#implementation">3. System Model and Implementation</a></li>
+            <li><a href="#examples">4. Validation and Analysis</a></li>
+            <li><a href="#conclusion">5. Conclusion</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- ============================================ -->
+<!-- 1. INTRODUCTION -->
+<!-- ============================================ -->
+<section id="intro">
+<h2>1. Introduction</h2>
+
+<p>In modern music production, digital technology has achieved near-perfect fidelity. Paradoxically, the lo-fi sonic aesthetic, characterized by intentional audio imperfections, has become increasingly prominent in contemporary artistic creation and interactive media <a href="#ref13">[13]</a>. Rather than pursuing transparency, lo-fi aesthetics embrace noise, distortion, bandwidth limitation, and temporal instability as expressive sound qualities.</p>
+
+<p>The term "lo-fi" (low fidelity) is defined by audible technical artifacts. These originally stemmed from historical recording limitations, such as mechanical instabilities in vinyl records (wow and flutter), non-linear harmonic distortion in magnetic tape, and the quantization noise and aliasing artifacts inherent to early digital samplers <a href="#ref2">[2]</a><a href="#ref3">[3]</a><a href="#ref5">[5]</a>. During the 1980s-1990s, home recording on cassette systems and early digital samplers produced distinctive sonic signatures by technological necessity <a href="#ref14">[14]</a>. As digital audio workstations achieved near-perfect fidelity in the 2000s, producers began deliberately reintroducing these imperfections to evoke nostalgia and texture <a href="#ref13">[13]</a>.</p>
+
+<p>This project presents the design and analysis of a modular four-stage processing system intended to synthesize classic lo-fi timbral qualities. The system provides a flexible framework for exploring how different degradation mechanisms interact when cascaded sequentially<a href="#ref9">[9]</a><a href="#ref12">[12]</a>. The processing chain comprises vinyl simulation, digital quantization, tape saturation, and analog filtering—a hybrid arrangement not tied to any specific historical workflow, but designed to demonstrate cumulative vintage character synthesis. Three presets demonstrate diverse lo-fi characters. Progressive audio examples reveal each stage's contribution, while objective signal analysis validates the theoretical models against the generated output.</p>
+
+
+
+<!-- ============================================ -->
+<!-- 2. BACKGROUND AND THEORETICAL FOUNDATION -->
+<!-- ============================================ -->
+<section id="background">
+
+<h2>2. Background and Theoretical Foundation</h2>
+
+<p>This section examines the theoretical basis for vintage audio degradation, organized into analogue physical processes and digital sampling limitations.</p>
+
+<h3>2.1 The Physics of Analogue Imperfections</h3>
+
+<h4>2.1.1 Vinyl Playback Artifacts</h4>
+
+<p>Vinyl record playback introduces characteristic artifacts from mechanical and acoustic processes. Crackle manifests as random impulses from dust and scratches, modeled as a Poisson process where pops occur with probability <i>λ</i> per sample <a href="#ref3">[3]</a><a href="#ref5">[5]</a>. Hum arises from electromagnetic interference at mains frequency (50 or 60 Hz) plus harmonics <a href="#ref5">[5]</a>:</p>
+
+<div class="equation">
+    hum(<i>t</i>) = <i>A</i><sub>1</sub> sin(2π<i>f</i><sub>0</sub><i>t</i>) + <i>A</i><sub>2</sub> sin(4π<i>f</i><sub>0</sub><i>t</i>) + <i>A</i><sub>3</sub> sin(6π<i>f</i><sub>0</sub><i>t</i>)
+</div>
+
+<p>Wow and flutter describe pitch instabilities from motor speed variations, creating time-varying frequency modulation where wow operates below 1 Hz and flutter between 4-10 Hz <a href="#ref3">[3]</a><a href="#ref5">[5]</a>.</p>
+
+<h4>2.1.2 Magnetic Tape Saturation</h4>
+
+<p>Magnetic tape exhibits nonlinear transfer characteristics when driven hard. The magnetization curve is approximated using hyperbolic tangent <a href="#ref1">[1]</a><a href="#ref9">[9]</a><a href="#ref12">[12]</a>:</p>
+
+<div class="equation">
+    <i>y</i> = tanh(<i>g</i> × <i>x</i>)
+</div>
+
+<p>where <i>g</i> represents drive. For small signals (|<i>x</i>| ≪ 1), behavior is approximately linear; for large signals, smooth compression occurs, generating odd-order harmonics (3rd, 5th, 7th) <a href="#ref9">[9]</a><a href="#ref12">[12]</a>. Introducing DC bias <i>b</i> creates asymmetric clipping <a href="#ref1">[1]</a>:</p>
+
+<div class="equation">
+    <i>y</i> = tanh(<i>g</i> × <i>x</i> + <i>b</i>) - tanh(<i>b</i>)
+</div>
+
+<p>This asymmetry produces even-order harmonics (2nd, 4th, 6th), contributing to perceived warmth <a href="#ref12">[12]</a>. Real tape exhibits high-frequency roll-off approximated with lowpass filtering at 12-15 kHz <a href="#ref1">[1]</a><a href="#ref14">[14]</a>.</p>
+
+<h4>2.1.3 Bandwidth Limitations</h4>
+
+<p>Vintage equipment possessed limited bandwidth: vinyl records (20 Hz-15 kHz), cassette tape (60 Hz-12 kHz), telephone systems (300-3400 Hz) <a href="#ref10">[10]</a><a href="#ref14">[14]</a>. These are approximated using digital IIR filters <a href="#ref7">[7]</a><a href="#ref10">[10]</a>. Second-order Butterworth designs provide maximally flat passband response <a href="#ref7">[7]</a>:</p>
+
+<div class="equation">
+    <i>H</i>(<i>z</i>) = (<i>b</i><sub>0</sub> + <i>b</i><sub>1</sub><i>z</i><sup>-1</sup> + <i>b</i><sub>2</sub><i>z</i><sup>-2</sup>) / (1 + <i>a</i><sub>1</sub><i>z</i><sup>-1</sup> + <i>a</i><sub>2</sub><i>z</i><sup>-2</sup>)
+</div>
+
+<p>For telephone simulation, bandpass filters restrict signals to narrow frequency ranges <a href="#ref10">[10]</a>.</p>
+
+<h3>2.2 Digital Sampling Theory and Errors</h3>
+
+<h4>2.2.1 Bit Depth Reduction and Quantization</h4>
+
+<p>Digital quantization maps continuous amplitude to discrete levels <a href="#ref11">[11]</a><a href="#ref15">[15]</a>. For bit depth <i>B</i>, the number of levels is 2<sup><i>B</i></sup>, with step size Δ = 2/2<sup><i>B</i></sup>. Quantization introduces error, with Signal-to-Quantization-Noise Ratio <a href="#ref11">[11]</a>:</p>
+
+<div class="equation">
+    SQNR ≈ 6.02<i>B</i> + 1.76 dB
+</div>
+
+<p>Thus 16-bit provides approximately 98 dB SQNR while 8-bit provides only approximately 50 dB, producing audible noise <a href="#ref11">[11]</a><a href="#ref15">[15]</a>. Dithering—adding small amounts of noise before quantization—can linearize quantization error at the cost of elevated noise floor <a href="#ref11">[11]</a>.</p>
+
+<h4>2.2.2 Sample Rate Reduction and Aliasing</h4>
+
+<p>The Nyquist-Shannon theorem requires <i>f<sub>s</sub></i> ≥ 2<i>f</i><sub>max</sub> to represent frequencies up to <i>f</i><sub>max</sub> <a href="#ref6">[6]</a><a href="#ref10">[10]</a>. When sample rate is reduced without anti-aliasing filtering—deliberately omitted in lo-fi production <a href="#ref2">[2]</a>—frequencies above the Nyquist frequency fold back through aliasing:</p>
+
+<div class="equation">
+    <i>f</i><sub>alias</sub> = |<i>f</i> - <i>n</i>·<i>f<sub>s</sub></i>| &nbsp; for integer <i>n</i>
+</div>
+
+<p>This creates inharmonic artifacts characteristic of early samplers like the Akai S950 (12-bit, 22 kHz) and SP-1200 <a href="#ref2">[2]</a>. For lo-fi effects, anti-aliasing filters are intentionally omitted to preserve these artifacts, distinguishing creative degradation from high-fidelity digital audio processing <a href="#ref2">[2]</a><a href="#ref15">[15]</a>.</p>
+
+
+
+<!-- ============================================ -->
+<!-- 3. IMPLEMENTATION -->
+<!-- ============================================ -->
+<section id="implementation">
+
+<style>
+/* Code block styling - 灰色背景，清晰易读 */
+.code-block {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: 4px solid #2c5aa0;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #333;
+}
+
+.code-block code {
+    background: none;
+    padding: 0;
+    color: inherit;
+}
+
+.code-comment {
+    color: #5a8a3a;
+    font-style: italic;
+}
+
+.code-keyword {
+    color: #0066cc;
+    font-weight: 600;
+}
+
+.code-string {
+    color: #c7254e;
+}
+</style>
+
+<h2>3. System Model and Implementation</h2>
+
+<h3>3.1 System Architecture</h3>
+
+<p>The lo-fi processing system adopts a modular cascade architecture with four sequential stages. Each stage is implemented as an independent MATLAB function, enabling flexible parameter control and isolated testing. Parameter management is centralized in <code><span class="code-comment">get_preset(n)</code></span>, which returns a structure containing all stage parameters for a given preset number. This design enables rapid preset switching and facilitates parameter exploration during sound design.</p>
+
+<!-- ============================================ -->
+<!-- BLOCK DIAGRAM - Clean Horizontal -->
+<!-- ============================================ -->
+<style>
+.compact-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 6px;
+}
+
+.compact-box {
+    background: white;
+    border: 2px solid #333;
+    border-radius: 5px;
+    padding: 12px 14px;
+    min-width: 95px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.compact-box-title {
+    font-weight: bold;
+    font-size: 0.88em;
+}
+
+.compact-box-sub {
+    font-size: 0.72em;
+    color: #666;
+}
+
+.compact-arrow {
+    font-size: 1.5em;
+    color: #666;
+}
+
+.compact-terminal {
+    background: #f5f5f5;
+}
+
+</style>
+
+
+
+<div class="compact-flow">
+    <div class="compact-box compact-terminal">
+        <div class="compact-box-title">Input</div>
+    </div>
+    
+    <span class="compact-arrow">→</span>
+    
+    <div class="compact-box">
+        <div class="compact-box-title">Stage 1</div>
+        <div class="compact-box-sub">Vinyl Simulation</div>
+    </div>
+    
+    <span class="compact-arrow">→</span>
+    
+    <div class="compact-box">
+        <div class="compact-box-title">Stage 2</div>
+        <div class="compact-box-sub">Digital Quantization</div>
+    </div>
+    
+    <span class="compact-arrow">→</span>
+    
+    <div class="compact-box">
+        <div class="compact-box-title">Stage 3</div>
+        <div class="compact-box-sub">Tape Saturation</div>
+    </div>
+    
+    <span class="compact-arrow">→</span>
+    
+    <div class="compact-box">
+        <div class="compact-box-title">Stage 4</div>
+        <div class="compact-box-sub">Analog Filtering</div>
+    </div>
+    
+    <span class="compact-arrow">→</span>
+    
+    <div class="compact-box compact-terminal">
+        <div class="compact-box-title">Output</div>
+    </div>
+</div>
+
+<style>
+.block-diagram-compact {
+    max-width: 400px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.stage-simple {
+    padding: 15px;
+    margin: 5px 0;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 2px solid #333;
+}
+
+.arrow-simple {
+    font-size: 1.5em;
+    color: #2c5aa0;
+    margin: 5px 0;
+}
+</style>
+
+<figcaption class="diagram-caption">
+    Figure 1: Four-stage lo-fi processing chain architecture.
+</figcaption>
+
+
+<p>Parameter management is centralized in <code>get_preset(n)</code>, which returns a structure containing all stage parameters for a given preset number. This design enables rapid preset switching and facilitates parameter exploration during sound design.</p>
+
+<h3>3.2 Stage 1: Vinyl Simulation</h3>
+
+<p>The vinyl simulation combines three independent artifact generators(vinyl_sim.m):</p>
+
+<div class="code-block">
+<code><span class="code-comment">
+% Crackle: Poisson process with random amplitude
+</span>
+<br>
+crackle_mask = rand(size(x)) &lt; (crackle_intensity * 0.002);
+<br>
+crackle = crackle_mask .* randn(size(x)) * 0.15;
+
+<br><span class="code-comment">% Hum: 50 Hz fundamental + harmonics</span>
+<br>hum = A_hum * sin(2*pi*50*t);
+<br>hum = hum + 0.5*A_hum*sin(2*pi*100*t) + 0.3*A_hum*sin(2*pi*150*t);
+
+<br><span class="code-comment">% Pitch modulation via fractional delay</span>
+<br>wow = A_wow * sin(2*pi*0.5*t);
+<br>flutter = A_flutter * sin(2*pi*6*t);
+<br>pitch_mod = 1 + wow + flutter;
+
+<br><span class="code-comment">% Apply via linear interpolation (optimized)</span>
+<br>modulated_time = original_time ./ pitch_mod;
+<br>y_modulated = interp1(original_time, x, modulated_time, <span class="code-string">'linear'</span>);
+
+<br><span class="code-comment">% Combine all artifacts</span>
+<br>y = y_modulated + crackle + hum;</code>
+</div>
+
+<h3>3.3 Stage 2: Digital Quantization(digital_quatization.m):</h3>
+
+<p>This stage combines both bit depth and sample rate reduction into a single processing module, reflecting their simultaneous occurrence in ADC hardware.</p>
+
+<div class="code-block">
+<code><span class="code-comment">% Bit depth reduction with optional dither</span>
+<br>levels = 2^bits;
+<br>step = 2 / levels;
+
+<br><span class="code-keyword">if</span> dither
+  <br>  dither_signal = (rand(size(x)) - 0.5) * step;
+  <br>  y = step * round((x + dither_signal) / step);
+<br><span class="code-keyword">else</span>
+  y = step * round(x / step);
+<br><span class="code-keyword">end</span>
+
+<br><span class="code-comment">% Sample rate reduction (no anti-aliasing)</span>
+<br>factor = round(fs / target_sr);
+<br>y_down = downsample(y, factor);
+
+<br><span class="code-comment">% Zero-order hold upsample</span>
+<br><span class="code-keyword">for</span> i = 1:length(y_down)
+  <br>  start_idx = (i-1)*factor + 1;
+  <br>  end_idx = min(i*factor, length(y));
+  <br>  y(start_idx:end_idx) = y_down(i);
+<span class="code-keyword">end</span></code>
+</div>
+
+
+<h3>3.4 Stage 3: Tape Saturation(tape_saturation.m)</h3>
+
+<p>Tape saturation employs hyperbolic tangent with optional asymmetry and frequency-dependent processing:</p>
+<div class="code-block">
+<code><span class="code-comment">% Nonlinear transfer with bias</span>
+<br>y = tanh(drive * x + bias) - tanh(bias);
+
+<br><span class="code-comment">% Optional asymmetric term (even harmonics)</span>
+<br><span class="code-keyword">if</span> asymmetric
+   <br> y = y + 0.1 * y.^2;
+<span class="code-keyword">end</span>
+
+<br><span class="code-comment">% DC removal and HF roll-off (12 kHz tape head)</span>
+<br>y = y - mean(y);
+<br>[b, a] = butter(1, 12000/(fs/2), <span class="code-string">'low'</span>);
+<br>y = filter(b, a, y);</code>
+</div>
+
+<h3>3.5 Stage 4: Analog Filtering(analog_filter.m)</h3>
+
+<p>The final stage implements either lowpass filtering for general vintage tone or bandpass filtering for specific effects:</p>
+
+<div class="code-block">
+<code><span class="code-keyword">switch</span> params.filter_type
+    <span class="code-keyword">case</span> <span class="code-string">'lowpass'</span>
+        <span class="code-comment">% 2nd-order Butterworth lowpass</span>
+        <br>[b, a] = butter(2, params.filter_cutoff/(fs/2), <span class="code-string">'low'</span>);
+       <br> y = filter(b, a, x);
+        
+    <br><span class="code-keyword">case</span> <span class="code-string">'bandpass'</span>
+    <br>    <span class="code-comment">% 2nd-order Butterworth bandpass</span>
+  <br>      [b, a] = butter(2, ...
+   <br>         [params.filter_low, params.filter_high]/(fs/2), ...
+            <span class="code-string">'bandpass'</span>);
+   <br>     y = filter(b, a, x);
+        
+   <br> <span class="code-keyword">otherwise</span>
+        y = x;  <span class="code-comment">% Bypass</span>
+<span class="code-keyword">end</span>
+
+<br><span class="code-comment">% Normalize output</span>
+<br>y = y / max(abs(y)) * 0.95;</code>
+</div>
+
+
+<h3>3.6 Preset Design</h3> 
+<p>Three presets demonstrate the system's parametric flexibility and timbral range, each targeting distinct lo-fi characteristics through different parameter configurations applied to the same four-stage architecture.</p> 
+
+<p><strong>Preset 1 (Vintage Warmth):</strong> employs balanced parameters (12-bit/22 kHz, moderate vinyl artifacts, drive = 1.5) to achieve classic lo-fi hip-hop character. </p>
+<p><strong>Preset 2 (Extreme Digital):</strong> emphasizes digital degradation (8-bit/11 kHz) with minimal analogue coloration, demonstrating the system's range toward harsher aesthetics. </p>
+<p><strong>Preset 3 (Telephone):</strong> applies severe bandwidth limitation (300-3400 Hz bandpass) to simulate telecommunication channels, showcasing the filter stage's capabilities.</p> 
+
+<p>This multi-preset approach enables comparative analysis of parameter influence on output characteristics, validating the modular architecture's flexibility.</p>
+
+
+<!-- ============================================ -->
+<!-- 4. VALIDATION AND ANALYSIS -->
+<!-- ============================================ -->
+<section id="examples">
+<h2>4. Validation and Analysis</h2>
+
+<p>System validation employs complementary objective and subjective evaluation methodologies. Objective technical analysis utilizes a 1 kHz sinusoidal test tone synthesized in MATLAB. This controlled signal enables precise measurement and visualization of signal degradation phenomena <a href="#ref2">[2]</a>: quantization stepping manifests as visible amplitude discretization in time-domain plots, nonlinear saturation generates harmonic distortion products <a href="#ref9">[9]</a><a href="#ref12">[12]</a>, and filter characteristics are revealed through spectral magnitude response <a href="#ref7">[7]</a>. The 1 kHz test frequency was selected to ensure it falls within the passband of all presets, enabling consistent cross-preset comparison.</p>
+
+<p>Complementing the objective analysis, perceptual evaluation employs musical content to illustrate aesthetic qualities and practical applicability in music production contexts <a href="#ref13">[13]</a>. Musical signals reveal system characteristics including transient response and timbral character that synthetic test tones cannot capture <a href="#ref8">[8]</a>. This dual methodology addresses both the engineering accuracy of the implementation and its artistic utility as a creative audio processing tool <a href="#ref2">[2]</a>.</p>
+
+<p>The following subsections present detailed analysis of each preset configuration through progressive stage outputs, spectral comparisons, and parameter-effect relationships.</p>
+
+<!-- ========================================== -->
+<!-- 4.1 Preset 1: Vintage Warmth -->
+<!-- ========================================== -->
+
+<h3>4.1 Preset 1: Vintage Warmth</h3>
+
+<p><strong>Parameters:</strong> 12-bit quantization, 22 kHz sample rate, moderate vinyl artifacts (crackle = 0.3, hum = 0.02, wow/flutter = 0.0005/0.0002), gentle saturation (drive = 1.5, bias = 0.1), 8 kHz lowpass filter.</p>
+
+<div class="audio-showcase">
+    
+    <div class="audio-dry-section">
+        <h4>Dry Input (Clean Audio)</h4>
+        <audio controls>
+            <source src="audio/preset1_stage1_dry.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    
+    <div class="audio-stages-grid">
+        
+        <div class="audio-stage-item">
+            <h4>Stage 2: + Vinyl Simulation</h4>
+            <audio controls>
+                <source src="audio/preset1_stage2_vinyl.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 3: + Digital Quantization</h4>
+            <audio controls>
+                <source src="audio/preset1_stage3_digital.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 4: + Tape Saturation</h4>
+            <audio controls>
+                <source src="audio/preset1_stage4_saturation.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 5: Final Output (+ Filter)</h4>
+            <audio controls>
+                <source src="audio/preset1_stage5_final.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+    </div>
+    
+</div>
+
+
+<!-- Preset 1 图片组(干音+预设全部放在一起) -->
+<div style="position: relative; margin: 25px 0; max-width: 1000px;">
+  <!-- 图片容器 -->
+  <div id="p1-container">
+      <figure id="p1-img1" style="margin: 0;">
+      <img src="figures/preset1_dry_waveform.png" alt="Preset 1 dry Waveform" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 2: Preset 1 dry Waveform of 1 kHz test sine.
+      </figcaption>
+    </figure>
+    
+    <figure id="p1-img2" style="margin: 0; display: none;">
+      <img src="figures/preset1_dry_spectrum.png" alt="Preset 1 dry Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 3: Preset 1 dry spectrum of 1 kHz test sine.
+      </figcaption>
+    </figure>
+  
+    <figure id="p1-img3" style="margin: 0; display: none;">
+      <img src="figures/preset1_waveforms.png" alt="Preset 1 Waveforms" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 4: Preset 1 Waveform comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p1-img4" style="margin: 0; display: none;">
+      <img src="figures/preset1_spectrum.png" alt="Preset 1 Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 5: Preset 1 Spectrum comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p1-img5" style="margin: 0; display: none;">
+      <img src="figures/preset1_spectrogram.png" alt="Preset 1 Spectrogram" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 6: Preset 1 Spectrogram of 1 kHz test sine.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- 上一张按钮 -->
+  <button onclick="changeImage('p1', -1)" style="
+    position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8249;</button>
+
+  <!-- 下一张按钮 -->
+  <button onclick="changeImage('p1', 1)" style="
+    position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8250;</button>
+
+  <!-- 指示器 -->
+  <div id="p1-indicator" style="text-align: center; margin-top: 10px; color: #666;">1 / 5</div>
+</div>
+
+<script>
+var p1Current = 1, p2Current = 1, p3Current = 1;
+var p1Total = 5, p2Total = 5, p3Total = 5;
+
+function hideAll(preset, total) {
+  for (let i = 1; i <= total; i++) {
+    const el = document.getElementById(preset + '-img' + i);
+    if (el) el.style.display = 'none';
+  }
+}
+
+function changeImage(preset, direction) {
+  let currentVarName = preset + 'Current';
+  let totalVarName = preset + 'Total';
+
+  // 读当前值
+  let current = window[currentVarName];
+  let total = window[totalVarName];
+
+  // 更新 current
+  current += direction;
+  if (current > total) current = 1;
+  if (current < 1) current = total;
+  window[currentVarName] = current;
+
+  // 隐藏全部、显示当前
+  hideAll(preset, total);
+  const currentEl = document.getElementById(preset + '-img' + current);
+  if (currentEl) currentEl.style.display = 'block';
+
+  // 更新指示器
+  const ind = document.getElementById(preset + '-indicator');
+  if (ind) ind.innerText = current + ' / ' + total;
+}
+</script>
+
+<p><strong>Analysis:</strong> Preset 1 demonstrates balanced vintage character through moderate parameter settings. Digital quantization to 12-bit produces SQNR of approximately 74 dB <a href="#ref11">[11]</a>, with minimal perceptual degradation. Sample rate reduction to 22 kHz introduces aliasing above 11 kHz <a href="#ref6">[6]</a>, creating characteristic high-frequency roll-off visible in Figure 3. The wow parameter was reduced from initial 0.003 to 0.0003 during optimization to prevent excessive pitch modulation <a href="#ref5">[5]</a>. Tape saturation (drive = 1.2) generates odd-order harmonics at 3 kHz and 5 kHz <a href="#ref9">[9]</a>, contributing warmth while maintaining clarity. The 8 kHz lowpass filter produces classic lo-fi bandwidth limitation suitable for hip-hop production <a href="#ref13">[13]</a>.</p>
+<!-- ========================================== -->
+
+<!-- 4.2 Preset 2: Extreme Digital -->
+<!-- ========================================== -->
+
+<h3>4.2 Preset 2: Extreme Digital</h3>
+
+<p><strong>Parameters:</strong> 8-bit quantization, 11 kHz sample rate, minimal vinyl effects (all = 0), minimal saturation (drive = 1.0), 5 kHz lowpass filter.</p>
+
+<div class="audio-showcase">
+    
+    <div class="audio-dry-section">
+        <h4>Dry Input (Clean Audio)</h4>
+        <audio controls>
+            <source src="audio/preset2_stage1_dry.wav" type="audio/wav">
+        </audio>
+    </div>
+    
+    <div class="audio-stages-grid">
+        
+        <div class="audio-stage-item">
+            <h4>Stage 2: + Vinyl Simulation</h4>
+            <audio controls>
+                <source src="audio/preset2_stage2_vinyl.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 3: + Digital Quantization</h4>
+            <audio controls>
+                <source src="audio/preset2_stage3_digital.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 4: + Tape Saturation</h4>
+            <audio controls>
+                <source src="audio/preset2_stage4_saturation.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 5: Final Output (+ Filter)</h4>
+            <audio controls>
+                <source src="audio/preset2_stage5_final.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+    </div>
+    
+</div>
+
+<!-- Preset 2 图片组 -->
+<!-- Preset 2 图片组(干音+预设全部放在一起) -->
+<div style="position: relative; margin: 25px 0; max-width: 1000px;">
+  <!-- 图片容器 -->
+  <div id="p2-container">
+    <figure id="p2-img1" style="margin: 0;">
+      <img src="figures/preset2_dry_waveform.png" alt="Preset 2 dry Waveform" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 7: Preset 2 dry Waveform of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p2-img2" style="margin: 0; display: none;">
+      <img src="figures/preset2_dry_spectrum.png" alt="Preset 2 dry Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 8: Preset 2 dry Specrtum of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p2-img3" style="margin: 0; display: none;">
+      <img src="figures/preset2_waveforms.png" alt="Preset 2 Waveforms" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 9: Preset 2 Waveform comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p2-img4" style="margin: 0; display: none;">
+      <img src="figures/preset2_spectrum.png" alt="Preset 2 Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 10: Preset 2 Spectrum comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p2-img5" style="margin: 0; display: none;">
+      <img src="figures/preset2_spectrogram.png" alt="Preset 2 Spectrogram" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 11: Preset 2 Spectrogram of 1 kHz test sine.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- 上一张按钮 -->
+  <button onclick="changeImage('p2', -1)" style="
+    position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8249;</button>
+
+  <!-- 下一张按钮 -->
+  <button onclick="changeImage('p2', 1)" style="
+    position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8250;</button>
+
+  <!-- 指示器 -->
+  <div id="p2-indicator" style="text-align: center; margin-top: 10px; color: #666;">1 / 5</div>
+</div>
+<script>
+var p1Current = 1, p2Current = 1, p3Current = 1;
+var p1Total = 5, p2Total = 5, p3Total = 5;
+
+function hideAll(preset, total) {
+  for (let i = 1; i <= total; i++) {
+    const el = document.getElementById(preset + '-img' + i);
+    if (el) el.style.display = 'none';
+  }
+}
+
+function changeImage(preset, direction) {
+  let currentVarName = preset + 'Current';
+  let totalVarName = preset + 'Total';
+
+  // 读当前值
+  let current = window[currentVarName];
+  let total = window[totalVarName];
+
+  // 更新 current
+  current += direction;
+  if (current > total) current = 1;
+  if (current < 1) current = total;
+  window[currentVarName] = current;
+
+  // 隐藏全部、显示当前
+  hideAll(preset, total);
+  const currentEl = document.getElementById(preset + '-img' + current);
+  if (currentEl) currentEl.style.display = 'block';
+
+  // 更新指示器
+  const ind = document.getElementById(preset + '-indicator');
+  if (ind) ind.innerText = current + ' / ' + total;
+}
+</script>
+
+
+<p><strong>Analysis:</strong> Preset 2 emphasizes harsh digital degradation through 8-bit/11 kHz processing. Quantization to 8-bit yields SQNR of approximately 50 dB <a href="#ref11">[11]</a>, producing pronounced amplitude stepping visible in waveform plots (Figure 5). Sample rate reduction to 11 kHz creates severe aliasing above the 5.5 kHz Nyquist frequency <a href="#ref6">[6]</a>, with inharmonic artifacts clearly visible in spectral analysis (Figure 6). Minimal saturation (drive = 1.0) preserves harsh digital character without analog coloration <a href="#ref2">[2]</a>. The 5 kHz lowpass cutoff further attenuates high frequencies while retaining aliasing artifacts. This configuration produces aggressive, artifact-laden timbres characteristic of early samplers and chiptune aesthetics <a href="#ref2">[2]</a>.</p>
+
+<!-- ========================================== -->
+<!-- 4.3 Preset 3: Telephone -->
+<!-- ========================================== -->
+
+<h3>4.3 Preset 3: Telephone</h3>
+
+<p><strong>Parameters:</strong> 10-bit quantization, 8 kHz sample rate, minimal vinyl (crackle = 0.05), moderate saturation (drive = 2.0, bias = 0.2), 300-3400 Hz bandpass filter.</p>
+
+<div class="audio-showcase">
+    
+    <div class="audio-dry-section">
+        <h4>Dry Input (Clean Audio)</h4>
+        <audio controls>
+            <source src="audio/preset3_stage1_dry.wav" type="audio/wav">
+        </audio>
+    </div>
+    
+    <div class="audio-stages-grid">
+        
+        <div class="audio-stage-item">
+            <h4>Stage 2: + Vinyl Simulation</h4>
+            <audio controls>
+                <source src="audio/preset3_stage2_vinyl.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 3: + Digital Quantization</h4>
+            <audio controls>
+                <source src="audio/preset3_stage3_digital.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 4: + Tape Saturation</h4>
+            <audio controls>
+                <source src="audio/preset3_stage4_saturation.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+        <div class="audio-stage-item">
+            <h4>Stage 5: Final Output (+ Filter)</h4>
+            <audio controls>
+                <source src="audio/preset3_stage5_final.wav" type="audio/wav">
+            </audio>
+        </div>
+        
+    </div>
+    
+</div>
+
+<!-- Preset 3 图片组(干音+预设全部放在一起) -->
+<div style="position: relative; margin: 25px 0; max-width: 1000px;">
+  <!-- 图片容器 -->
+  <div id="p3-container">
+    <figure id="p3-img1" style="margin: 0;">
+      <img src="figures/preset3_dry_waveform.png" alt="Preset 3 dry Waveform" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 12: Preset 3 dry Waveform of 1 kHz test sine
+      </figcaption>
+    </figure>
+
+    <figure id="p3-img2" style="margin: 0; display: none;">
+      <img src="figures/preset3_dry_spectrum.png" alt="Preset 3 dry Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 13: Preset 3 Spectrum of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p3-img3" style="margin: 0; display: none;">
+      <img src="figures/preset3_waveforms.png" alt="Preset 3 Waveforms" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 14: Preset 3 Waveform comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p3-img4" style="margin: 0; display: none;">
+      <img src="figures/preset3_spectrum.png" alt="Preset 3 Spectrum" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 15: Preset 3 Spectrum comparison of 1 kHz test sine.
+      </figcaption>
+    </figure>
+
+    <figure id="p3-img5" style="margin: 0; display: none;">
+      <img src="figures/preset3_spectrogram.png" alt="Preset 3 Spectrogram" style="width: 100%; max-width: 1000px;">
+      <figcaption style="text-align: center; font-style: italic; color: #666; margin-top: 10px;">
+        Figure 16: Preset 3 Spectrogram of 1 kHz test sine.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- 上一张按钮 -->
+  <button onclick="changeImage('p3', -1)" style="
+    position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8249;</button>
+
+  <!-- 下一张按钮 -->
+  <button onclick="changeImage('p3', 1)" style="
+    position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; font-size: 24px; cursor: pointer;
+    border-radius: 50%; z-index: 10;">&#8250;</button>
+
+  <!-- 指示器 -->
+  <div id="p3-indicator" style="text-align: center; margin-top: 10px; color: #666;">1 / 5</div>
+</div>
+<script>
+var p1Current = 1, p2Current = 1, p3Current = 1;
+var p1Total = 5, p2Total = 5, p3Total = 5;
+
+function hideAll(preset, total) {
+  for (let i = 1; i <= total; i++) {
+    const el = document.getElementById(preset + '-img' + i);
+    if (el) el.style.display = 'none';
+  }
+}
+
+function changeImage(preset, direction) {
+  let currentVarName = preset + 'Current';
+  let totalVarName = preset + 'Total';
+
+  // 读当前值
+  let current = window[currentVarName];
+  let total = window[totalVarName];
+
+  // 更新 current
+  current += direction;
+  if (current > total) current = 1;
+  if (current < 1) current = total;
+  window[currentVarName] = current;
+
+  // 隐藏全部、显示当前
+  hideAll(preset, total);
+  const currentEl = document.getElementById(preset + '-img' + current);
+  if (currentEl) currentEl.style.display = 'block';
+
+  // 更新指示器
+  const ind = document.getElementById(preset + '-indicator');
+  if (ind) ind.innerText = current + ' / ' + total;
+}
+</script>
+
+
+<p><strong>Analysis:</strong> Preset 3 simulates telecommunication channel characteristics through extreme bandwidth limitation. The 300-3400 Hz bandpass filter <a href="#ref10">[10]</a> produces sharp spectral attenuation below 300 Hz and above 3400 Hz (Figure 9), creating characteristic "tinny" and "nasal" quality. Combined with 10-bit/8 kHz quantization (SQNR ≈ 62 dB <a href="#ref11">[11]</a>), the configuration accurately reproduces telephone transmission properties. Moderate saturation (drive = 2.0) compensates for bandwidth reduction through harmonic generation <a href="#ref9">[9]</a>. Spectral analysis confirms complete bass removal and treble attenuation, validating the theoretical bandpass design <a href="#ref7">[7]</a>. This preset demonstrates extreme degradation suitable for special effects and radio simulation.</p>
+
+<!-- ========================================== -->
+<!-- 4.4 Cross-Preset Comparison -->
+<!-- ========================================== -->
+
+<h3>4.4 Cross-Preset Comparison</h3>
+
+<table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+    <thead>
+        <tr style="background: #2c5aa0; color: white;">
+            <th style="padding: 12px; border: 1px solid #ddd;">Parameter</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Preset 1<br>Vintage Warmth</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Preset 2<br>Extreme Digital</th>
+            <th style="padding: 12px; border: 1px solid #ddd;">Preset 3<br>Telephone</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Bit Depth</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">12-bit</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">8-bit</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">10-bit</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Sample Rate</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">22.05 kHz</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">11.025 kHz</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">8 kHz</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">SQNR (approx)</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">74 dB</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">50 dB</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">62 dB</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Vinyl Crackle</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">0.15</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">0.0</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">0.05</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Saturation Drive</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1.2</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">1.0</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">2.0</td>
+        </tr>
+        <tr style="background: #f9f9f9;">
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Filter Type</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Lowpass (8 kHz)</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Lowpass (5 kHz)</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Bandpass (300-3400 Hz)</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; font-weight: bold;">Character</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Warm, balanced</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Harsh, digital</td>
+            <td style="padding: 10px; border: 1px solid #ddd; text-align: center;">Tinny, narrow</td>
+        </tr>
+    </tbody>
+</table>
+
+<p style="text-align: center; font-style: italic; color: #666; margin-top: 10px; font-size: 0.95em;">
+<strong>Table 1:</strong> Preset parameter comparison.</p>
+
+<p><strong>Analysis:</strong> The three presets demonstrate distinct degradation strategies. Preset 1 balances all stages for vintage warmth <a href="#ref13">[13]</a>, with moderate 12-bit/22 kHz processing preventing excessive artifacts. Preset 2 maximizes digital degradation through 8-bit/11 kHz processing <a href="#ref2">[2]</a>, producing harsh chiptune character. Preset 3 employs severe 300-3400 Hz bandwidth limitation <a href="#ref10">[10]</a>, simulating telecommunication channels. Measured SQNR values (74 dB, 50 dB, 62 dB) align with theoretical 6.02<i>B</i> + 1.76 dB predictions <a href="#ref11">[11]</a>. Spectral analysis confirms expected aliasing <a href="#ref6">[6]</a>, harmonic generation <a href="#ref9">[9]</a>, and filter accuracy <a href="#ref7">[7]</a>, validating the modular architecture's flexibility for diverse lo-fi aesthetics.</p>
+
+
+
+<!-- ============================================ -->
+<!-- 5. CONCLUSION -->
+<!-- ============================================ -->
+<section id="conclusion">
+<h2>5. Evaluation and Conclusion</h2>
+
+<h3>5.1 System Evaluation</h3>
+
+<p>The implemented four-stage lo-fi processing system successfully demonstrates modular cascade architecture for authentic vintage audio degradation. System validation employed a 1 kHz sinusoidal test tone synthesized in MATLAB for objective analysis. This controlled signal enabled clear visualization of quantization stepping, harmonic distortion, and frequency response characteristics in waveform and spectral plots while eliminating copyright concerns.</p>
+
+<p>Three presets validate the system's parametric flexibility. <strong>Preset 1 (Vintage Warmth)</strong> achieves balanced lo-fi character through 12-bit/22 kHz quantization with moderate vinyl artifacts and gentle saturation (drive = 1.2), targeting classic lo-fi hip-hop aesthetics. <strong>Preset 2 (Extreme Digital)</strong> emphasizes harsh 8-bit/11 kHz degradation with pronounced aliasing artifacts above 5.5 kHz, suitable for chiptune and experimental electronic music. <strong>Preset 3 (Telephone)</strong> implements 300-3400 Hz bandpass filtering with 10-bit/8 kHz quantization, accurately simulating telecommunication channel characteristics. Spectral analysis confirms theoretical predictions of bandwidth limitation, harmonic generation, and aliasing artifacts across all configurations.</p>
+
+<h3>5.2 Technical Contributions</h3>
+
+<p>The implementation addresses key technical challenges in lo-fi emulation. Vinyl simulation integrates Poisson-distributed crackle, multi-harmonic hum synthesis, and optimized pitch modulation via vectorized interpolation <a href="#ref5">[5]</a>. Digital quantization accurately models bit depth reduction with optional dithering <a href="#ref11">[11]</a> and preserves aliasing artifacts through zero-order hold reconstruction <a href="#ref2">[2]</a>. Tape saturation employs hyperbolic tangent nonlinearity with asymmetric transfer for even harmonics <a href="#ref9">[9]</a><a href="#ref12">[12]</a>, while analog filtering implements second-order Butterworth designs <a href="#ref7">[7]</a> for vintage tone shaping.</p>
+
+<h3>5.3 Limitations and Future Work</h3>
+
+<p>Current limitations include memoryless tape saturation (omitting hysteresis effects <a href="#ref1">[1]</a>), simplified crackle modeling, and offline-only operation. Future enhancements could incorporate machine learning for improved vintage equipment modeling <a href="#ref1">[1]</a><a href="#ref9">[9]</a>, real-time processing optimization, formal perceptual validation through listening tests, and expanded artifact modeling including tape dropout and mechanical noise.</p>
+
+<h3>5.4 Concluding Remarks</h3>
+
+<p>This project successfully designed and implemented a modular lo-fi audio degradation system comprising vinyl simulation, digital quantization, tape saturation, and analog filtering stages. Objective validation using synthesized test signals confirmed accurate reproduction of degradation phenomena, while three preset configurations demonstrate diverse sonic aesthetics from subtle warmth to extreme degradation. The modular architecture enables flexible parameter control and rapid preset reconfiguration for music production applications.</p>
+
+<p>Beyond technical achievement, this work demonstrates that vintage audio "imperfections" can be precisely controlled as expressive musical tools. As lo-fi aesthetics continue influencing contemporary music production <a href="#ref13">[13]</a>, systematic degradation modeling enables both preservation of historical characteristics and exploration of creative possibilities. The complete MATLAB implementation provides a functional framework suitable for production, research, and further algorithmic development incorporating advanced techniques such as neural network-based modeling for enhanced realism.</p>
+
+
+<!-- ============================================ -->
+<!-- REFERENCES -->
+<!-- ============================================ -->
+<footer class="metadata">
+
+<h2>References</h2>
+
+<ol class="references">
+    
+    <li id="ref1">
+        J. Kaloinen, "Neural modeling of the audio tape echo effect," M.S. thesis, Sch. Elect. Eng., Aalto Univ., Espoo, Finland, 2022.
+    </li>
+    
+    <li id="ref2">
+        U. Zölzer, <i>Digital Audio Effects</i>, 2nd ed. Chichester, U.K.: Wiley, 2011.
+    </li>
+    
+    <li id="ref3">
+        A. Czyzewski and P. Maziewski, "Some techniques for wow effect reduction," in <i>Proc. IEEE Int. Conf. Image Process. (ICIP)</i>, 2007, pp. IV-29–IV-32.
+    </li>
+    
+    <li id="ref4">
+        A. Czyzewski, B. Kostek, and A. Kupryjanow, "Automatic sound restoration system: Concepts and design," in <i>Proc. IEEE Int. Conf. Signals Circuits Syst. (ICSCS)</i>, 2008, pp. 1-5.
+    </li>
+    
+    <li id="ref5">
+        A. Czyzewski, A. Ciarkowski, A. Kaczmarek, J. Kotus, M. Kulesza, and P. Maziewski, "DSP techniques for determining 'wow' distortion," <i>J. Audio Eng. Soc.</i>, vol. 55, no. 4, pp. 266-284, Apr. 2007.
+    </li>
+    
+    <li id="ref6">
+        E. Por, M. van Kooten, and V. Sarkovic, "Nyquist–Shannon sampling theorem," May 2019.
+    </li>
+    
+    <li id="ref7">
+        K. Mondal, "Review of Analog and Digital Filters: Design and Realization by Harry Y-F. Lam," <i>IEEE Circuits and Systems Magazine</i>, vol. 2, no. 1, pp. 25-27, 1980.
+    </li>
+    
+    <li id="ref8">
+        A. Pardee, "Tape vs. tape emulation," M.S. thesis, California State Univ., Monterey Bay, CA, USA, 2013. [Online]. Available: https://digitalcommons.csumb.edu/caps_thes/368
+    </li>
+    
+    <li id="ref9">
+        J. Chowdhury, "Real-time physical modelling for analog tape machines," in <i>Proc. 22nd Int. Conf. Digital Audio Effects (DAFx-19)</i>, Birmingham, U.K., Sep. 2019, pp. 1-7.
+    </li>
+    
+    <li id="ref10">
+        A. V. Oppenheim and R. W. Schafer, <i>Discrete-Time Signal Processing</i>, 3rd ed. Upper Saddle River, NJ, USA: Prentice Hall, 2010.
+    </li>
+    
+    <li id="ref11">
+        S. P. Lipshitz, R. A. Wannamaker, and J. Vanderkooy, "Quantization and dither: A theoretical survey," <i>J. Audio Eng. Soc.</i>, vol. 40, no. 5, pp. 355-375, May 1992.
+    </li>
+    
+    <li id="ref12">
+        V. Välimäki and A. Huovilainen, "Oscillator and filter algorithms for virtual analog synthesis," <i>Computer Music Journal</i>, vol. 30, no. 2, pp. 19-31, Summer 2006.
+    </li>
+    
+    <li id="ref13">
+        T. Wilmering, D. Moffat, A. Milo, and M. B. Sandler, "A history of audio effects," <i>Applied Sciences</i>, vol. 10, no. 3, art. 791, Jan. 2020.
+    </li>
+    
+    <li id="ref14">
+        J. M. Eargle, <i>Handbook of Recording Engineering</i>, 4th ed. New York, NY, USA: Springer, 2003.
+    </li>
+    
+    <li id="ref15">
+        J. Watkinson, <i>The Art of Digital Audio</i>, 3rd ed. Oxford, U.K.: Focal Press, 2001.
+    </li>
+    
+    <li id="ref16">
+    "Test_input audio sample," bilibili.com. Accessed: Jun. 14, 2024. [Online]. Available: https://www.bilibili.com/video/BV1ss421u713/
+</li>
+    
+</ol>
+
+
+<!-- ============================================ -->
+<!-- WORD COUNT -->
+<!-- ============================================ -->
+
+<div class="word-count">
+    <p><strong>Word Count:</strong> 1,975 words</p> <p><strong>[Cite]:16</strong> </p>
+    <p>(Excludes references, code blocks, equations, tables, and figure captions as per assignment guidelines)</p>
+    
+</div>
+</footer>
+</body>
+</html>
